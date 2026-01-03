@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <h:form>
+            <h:panelGroup rendered="#{!jsfJogo.jogoAtivo}">
+                <h3>Informe seu nome:</h3>
+                <h:inputText value="#{jsfJogo.nome}" />
+                <h:commandButton value="OK" action="#{jsfJogo.iniciarJogo}" />
+            </h:panelGroup>
+
+            <h:panelGroup rendered="#{jsfJogo.jogoAtivo}">
+                <h3>Quanto é: #{jsfJogo.numero1} + #{jsfJogo.numero2} = </h3>
+                <h:inputText value="#{jsfJogo.resposta}" />
+                <h:commandButton value="Verificar" action="#{jsfJogo.verificar}" />
+
+            </h:panelGroup>
+            <h:outputText value="#{jsfJogo.mensagem}" style="display:block;margin-top:10px;" />
+
+            <h3>===== Ranking Atual =====</h3>
+            <h:dataTable value="#{jsfJogo.ranking}" var="j" border="1">
+                <h:column>
+                    <f:facet name="header">Nome</f:facet>
+                        #{j.nome}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Pontos</f:facet>
+                        #{j.pontos}
+                </h:column>
+            </h:dataTable>
+        </h:form>
+    </h:body>
+</html>

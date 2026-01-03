@@ -1,0 +1,84 @@
+USE dml;
+
+# Aluna Júlia Cardozo Cavalcante
+# Respostas
+
+# Questão 1
+SELECT cantor.nome_cantor, grav.num_gravacoes
+FROM cantor, (SELECT gravacao.cod_cantor, COUNT(gravacao.cod_cantor) AS num_gravacoes 
+			  FROM gravacao GROUP BY gravacao.cod_cantor) AS grav
+WHERE cantor.cod_cantor = grav.cod_cantor
+HAVING grav.num_gravacoes = (SELECT MIN(r.num_gravacoes) AS min_gravacoes
+							 FROM (SELECT gravacao.cod_cantor, COUNT(gravacao.cod_cantor) AS num_gravacoes 
+							 	   FROM gravacao 
+							 	   GROUP BY gravacao.cod_cantor) AS r);
+
+
+# Questão 2
+WITH gravadoras_por_cantor AS (
+	SELECT g.cod_cantor, COUNT(DISTINCT g.cod_gravadora) AS num_gravadoras
+	FROM gravacao g
+	GROUP BY g.cod_cantor
+)
+SELECT c.nome_cantor, g.num_gravadoras
+FROM gravadoras_por_cantor AS g
+JOIN cantor AS c ON c.cod_cantor = g.cod_cantor
+WHERE g.num_gravadoras = (SELECT MAX(g.num_gravadoras) FROM gravadoras_por_cantor AS g)
+ORDER BY c.nome_cantor
+
+
+# Questão 3
+WITH media_duracao_por_cantor AS (
+    SELECT g.cod_cantor, FORMAT(AVG(m.duracao), 4) AS media_duracao
+    FROM gravacao g
+    JOIN musica m ON g.cod_musica = m.cod_musica
+    GROUP BY g.cod_cantor
+)
+SELECT 
+    c.nome_cantor,
+    m.media_duracao AS media
+FROM media_duracao_por_cantor m
+JOIN cantor c ON c.cod_cantor = m.cod_cantor
+WHERE m.media_duracao = (SELECT MAX(media_duracao) FROM media_duracao_por_cantor)
+ORDER BY c.nome_cantor;
+
+
+# Questão 4
+SELECT c.nome_cantor
+FROM cantor c
+LEFT JOIN gravacao g ON c.cod_cantor = g.cod_cantor
+LEFT JOIN gravadora gr ON g.cod_gravadora = gr.cod_gravadora
+WHERE c.cod_cantor NOT IN (
+    SELECT g2.cod_cantor
+    FROM gravacao g2
+    JOIN gravadora gr2 ON g2.cod_gravadora = gr2.cod_gravadora
+    WHERE gr2.nome_gravadora = 'Sony'
+)
+GROUP BY c.cod_cantor;
+
+
+# Questão 5
+SELECT c.nome_cantor AS cantor, m.titulo AS musica, g.data_gravacao
+FROM gravacao g 
+JOIN musica m ON m.cod_musica = g.cod_musica
+JOIN cantor c ON c.cod_cantor = g.cod_cantor
+WHERE g.data_gravacao BETWEEN '2004-01-01' AND '2004-12-31'
+
+
+# Questão 6
+SELECT c.nome_cantor, MAX(g.data_gravacao) AS data_ultima_gravacao
+FROM cantor c
+LEFT JOIN gravacao g ON g.cod_cantor = c.cod_cantor
+GROUP BY c.cod_cantor
+ORDER BY g.data_gravacao DESC
+
+
+# Questão 7
+SELECT
+  p.nome_pessoa AS nome,
+  MAX(CASE WHEN f.tipo = 'R' THEN f.numero END) AS fone_residencial,
+  MAX(CASE WHEN f.tipo = 'C' THEN f.numero END) AS fone_comercial,
+  MAX(CASE WHEN f.tipo = 'L' THEN f.numero END) AS celular
+FROM pessoa p
+JOIN fone f ON p.cod_pessoa = f.cod_pessoa
+GROUP BY p.cod_pessoa, p.nome_pessoa;

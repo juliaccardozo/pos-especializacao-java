@@ -1,0 +1,33 @@
+Exercício 1 — Jogo de Soma com Ranking (EJBs)
+🎯 Objetivo:
+
+Criar um sistema de jogo onde o usuário informa seu nome e tenta acertar a soma de dois números aleatórios. A cada acerto, ganha 1 ponto. O sistema mostra um ranking ordenado com os maiores pontuadores.
+
+ 
+✅ Lógica:
+ 
+
+    Mantém o nome do usuário e sua pontuação
+
+    Gera 2 números aleatórios
+
+    Verifica a resposta e incrementa pontos
+
+ 
+
+    Guarda e ordena o ranking geral
+
+    Atualiza e retorna ranking com maior pontuador no topo
+    🧾 Exemplo Visual:
+
+    Informe seu nome: [__________] [OK]
+
+    Quanto é: [42] + [27] = [______] [Verificar]
+
+    Resultado: ✅ Acertou! ou ❌ Errou!
+
+    ===== Ranking Atual =====
+    1. Ana - 12 pontos
+    2. Pedro - 9 pontos
+    3. Julia - 7 pontos
+

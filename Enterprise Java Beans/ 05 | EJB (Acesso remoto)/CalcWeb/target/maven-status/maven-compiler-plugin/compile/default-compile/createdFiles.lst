@@ -1,0 +1,4 @@
+br\resources\JakartaEE11Resource.class
+br\jsf\CalcJSF.class
+br\ejb\CalcEJB.class
+br\JakartaRestConfiguration.class

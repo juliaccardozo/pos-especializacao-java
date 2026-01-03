@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <h:form>
+            Valor A:
+            <h:inputText id="valorA" value="#{jsfCalculadora.valorA}" required="true" converter="jakarta.faces.Double">
+                <h:message for="valorA" style="color:red"/>
+            </h:inputText>
+            <br/>
+            Valor B: 
+            <h:inputText id="valorB" value="#{jsfCalculadora.valorB}" required="true" converter="jakarta.faces.Double">
+                <h:message for="valorB" style="color:red"/>
+            </h:inputText>
+            <h:commandButton value="Calcular" action="#{jsfCalculadora.calcular()}"></h:commandButton>
+            <br/>
+            Resultado da soma: 
+            <h:outputText value="#{jsfCalculadora.resultadoSoma}"></h:outputText>
+            <br/>
+            Resultado da subtração: 
+            <h:outputText value="#{jsfCalculadora.resultadoSubstracao}"></h:outputText>
+            <br/>
+            Resultado da multiplicação: 
+            <h:outputText value="#{jsfCalculadora.resultadoMultiplicacao}"></h:outputText>
+            <br/>
+            Resultado da divisão: 
+            <h:outputText value="#{jsfCalculadora.resultadoDivisao}"></h:outputText>
+        </h:form>
+    </h:body>
+</html>

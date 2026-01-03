@@ -1,0 +1,7 @@
+"id_funcionario","nome_funcionario","dependentes","salario","cargo","id_departamento"
+1,Rodrigo Faro,2,5000.00,Analista,1
+2,Silvio Santos,0,3000.00,Assistente,1
+3,Hebe Camargo,1,8000.00,Gerente,2
+4,Roberto Carlos,3,2500.00,Auxiliar,3
+5,Fernanda Torres,0,4000.00,Desenvolvedor,4
+6,Selton Mello,0,10000.00,Gerente,4

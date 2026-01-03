@@ -1,0 +1,59 @@
+🧩 Exercício 1 — Jogo de Soma com Ranking (EJB + MDB)
+🎯 Objetivo:
+
+Desenvolver um jogo de matemática simples utilizando Enterprise JavaBeans (EJB) com integração de Message-Driven Bean (MDB). O jogador informa seu nome e tenta acertar a soma de dois números aleatórios. A cada acerto, ganha 1 ponto. O sistema mantém um ranking ordenado por pontuação e envia este ranking para o log do servidor sempre que houver um novo vencedor (jogador com maior pontuação).
+✅ Lógica do Jogo:
+
+    Solicita o nome do jogador.
+
+    Gera dois números aleatórios.
+
+    Verifica a resposta fornecida:
+
+        Se correta: +1 ponto.
+
+        Se errada: mantém pontuação.
+
+    Atualiza o ranking geral com o novo resultado.
+
+    Ordena o ranking (do maior para o menor).
+
+    Quando houver novo líder, o sistema envia o ranking para o log do servidor via Message-Driven Bean.
+
+🧾 Exemplo Visual do Jogo (interface simples):
+
+Informe seu nome: [__________] [OK]
+
+Quanto é: [42] + [27] = [______] [Verificar]
+
+Resultado: ✅ Acertou! ou ❌ Errou!
+
+===== Ranking Atual =====
+1. Ana - 12 pontos
+2. Pedro - 9 pontos
+3. Julia - 7 pontos
+⚙️ Requisitos Técnicos:
+
+    Utilize Jakarta EE (import jakarta.*)
+
+    Utilize NetBeans 21
+
+    Servidor: Payara Server 6.2025.3
+
+    Java: versão 11
+
+    Projeto deve ser EJB Application
+
+    Utilize MDB (Message-Driven Bean) para escutar a fila e registrar o ranking no log
+
+    Ranking deve ser mantido em memória (pode ser um Map<String, Integer> ou List<Jogador>)
+
+
+    🧪 Testes e Demonstração:
+
+        Simule partidas com diferentes jogadores.
+
+        A cada acerto, verifique se a fila é disparada.
+
+        Veja no console/log do servidor se o ranking é impresso corretamente.
+

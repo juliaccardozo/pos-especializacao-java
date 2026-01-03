@@ -1,0 +1,8 @@
+br\ejb\ebjConsumidor.class
+br\resources\JakartaEE11Resource.class
+br\JakartaRestConfiguration.class
+br\ejb\EjbRanking.class
+br\ejb\EjbRanking$JogadorRanking.class
+br\websocket\RankingSocket.class
+br\ejb\EjbJogo.class
+br\jsf\JsfJogo.class

@@ -1,0 +1,44 @@
+
+Desenvolvimento de uma Aplicação de Calculadora usando Enterprise Java Beans (EJB)
+Descrição:
+
+Criar uma aplicação de calculadora que receba dois números como entrada e exiba os resultados das operações de soma, subtração, multiplicação e divisão, utilizando Enterprise Java Beans (EJB).
+Requisitos:
+
+✅ Aplicação Java (CalcInterface):
+
+    Deve conter apenas a interface remota, definida com a anotação @Remote.
+
+    A interface deve declarar os métodos:
+
+        somar(double a, double b)
+
+        subtrair(double a, double b)
+
+        multiplicar(double a, double b)
+
+        dividir(double a, double b)
+
+✅ Aplicação Web (CalcWeb):
+
+    Deve conter um Enterprise Java Bean (EJB) Stateless que implementa a interface remota.
+
+    Deve conter um ManagedBean JSF para interagir com a interface gráfica.
+
+    O ManagedBean deve injetar o EJB para chamar os métodos de cálculo.
+
+    Deve exibir os resultados das operações matemáticas individualmente.
+
+    Deve implementar getters e setters para os valores de entrada e saída.
+
+    Deve conter um arquivo XHTML para interação com o usuário, incluindo:
+
+        Campos para entrada dos números A e B.
+
+        Um botão para realizar os cálculos.
+
+        Exibição dos resultados das operações.
+
+    Exceções devem ser tratadas adequadamente!
+
+
